@@ -1,6 +1,6 @@
 LibUnity Message는 유니티 엔진을 위한 메시지 라이브러리이다.
 
-유니티에서 제공하는 SendMessage, BroadcastMessage같은 API는 리플렉션을 이용하므로 직접 함수 호출보다 100배 가량 느리다. 또한 동적으로 메시지 핸들러를 추가, 삭제 할 수 없다. 그래서 일반적으로 필요한 객체를 대상으로만 델리게이트를 이용한 메시지 처리기를 직접 만드는 경우가 많다.
+유니티에서 제공하는 SendMessage, BroadcastMessage같은 API는 리플렉션을 이용하므로 직접 함수 호출보다 100배 가량 느리다. 또한 동적으로 메시지 핸들러를 추가, 삭제 할 수 없다. 그래서 일반적으로 필요한 객체를 대상으로만 델리게이트를 이용한 메시지 처리기를 직접 만드는 경우가 많다. 
 
 
 == 메시지 핸들러 등록 및 삭제 ==
@@ -9,7 +9,11 @@ public class TestReceiver : MonoBehaviour {
   public MessageServer messageServer;
 
   private void Start() {
-    messageServer.AddListener<float>(this, "TestMessage", TestHandler);
+    messageServer.AddListener<float>(this, "TestMessage", TestHandler);    
+  }
+  
+  private void Destroy() {
+    messageServer.RemoveListener
   }
   
   private void TestHandler(float param) {
@@ -22,3 +26,6 @@ public class TestReceiver : MonoBehaviour {
 <source lang="csharp">
 int a = 3;
 </source>
+
+== 한계 ==
+특정 GameObject의 하위 객체를 대상으로하는 메시지 브로드캐스팅은 유니티의 GetComponentInChildren 함수를 이용하므로 성능 개선에 한계가 있다. 차라리 MessageServer.BroadcastAll 메서드를 사용하는 편이 더 빠른 경우가 많을 것이다.
