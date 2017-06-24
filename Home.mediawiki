@@ -53,8 +53,8 @@ public class TestReceiver : MonoBehaviour {
   public MessageServer messageServer;
 
   private void Start() {
-    messageServer.AddListener<TestMessage>(this, TestMessage.HELLOW, MessageHandler);
-    messageServer.AddListener<TestMessage>(this, TestMessage.HELLOW, ObjectHandler);
+    messageServer.AddListener<TestMessage>(this, TestMessage.TALK, MessageHandler);
+    messageServer.AddListener<TestMessage>(this, TestMessage.TALK, ObjectHandler);
     messageServer.DispatchMessage(this, new TestMessage(TestMessage.TALK, "how are you?"));
   }
   
