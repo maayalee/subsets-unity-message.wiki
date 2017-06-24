@@ -9,15 +9,15 @@ public class TestReceiver : MonoBehaviour {
   public MessageServer messageServer;
 
   private void Start() {
-    messageServer.AddListener<float>(this, "TestMessage", TestHandler);    
+    messageServer.AddListener<float>(this, "MessageName", MessageHandler);    
   }
   
   private void Destroy() {
-    messageServer.RemoveListener
+    messageServer.RemoveListener(this, "MessageName");
   }
   
-  private void TestHandler(float param) {
-    Debug.Log("Call TestHandler: " + param);
+  private void MessageHandler(float param) {
+    Debug.Log("Call MessageHandler: " + param);
   }
 }
 </source>
